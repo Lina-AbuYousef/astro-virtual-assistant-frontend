@@ -8,6 +8,7 @@ import UniversalBadge from '../../Components/UniversalChatbot/UniversalBadge';
 import useStateManager from '../../aiClients/useStateManager';
 import UniversalChatbot from '../../Components/UniversalChatbot/UniversalChatbot';
 import { useIsOpen } from '../../utils/VirtualAssistantStateSingleton';
+import { WidgetRegistryContext } from '../../Components/MASClient/WidgetRegistryContext';
 
 import './astro-virtual-assistant.scss';
 
@@ -45,12 +46,14 @@ const AstroVirtualAssistantUnified = ({
   );
 };
 
-const AstroVirtualAssistant = (props: { showAssistant: boolean; startInput?: string; className?: string }) => {
+const AstroVirtualAssistant = (props: { showAssistant: boolean; startInput?: string; className?: string; widgetRegistryScope?: string }) => {
   const [isOpen, setOpen] = useIsOpen();
 
   return createPortal(
     <div className="virtualAssistant">
-      <AstroVirtualAssistantUnified {...props} isOpen={isOpen} setOpen={setOpen} className={props.className} />
+      <WidgetRegistryContext.Provider value={props.widgetRegistryScope}>
+        <AstroVirtualAssistantUnified {...props} isOpen={isOpen} setOpen={setOpen} className={props.className} />
+      </WidgetRegistryContext.Provider>
     </div>,
     document.body
   );

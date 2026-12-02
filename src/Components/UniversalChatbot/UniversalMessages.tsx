@@ -10,7 +10,6 @@ import { WelcomeConfig } from '../../aiClients/types';
 import UniversalBanner from './UniversalBanner';
 import ARH_BOT_ICON from '../../assets/Ask_Red_Hat_OFFICIAL-whitebackground.svg';
 import useArhMessageQuota from '../ARHClient/useArhMessageQuota';
-
 function MessageEntry({ message, avatar, isCompact }: { message: MessageType; avatar: string; isCompact?: boolean }) {
   const messageDate = `${message.date?.toLocaleDateString()} ${message.date?.toLocaleTimeString()}`;
 
@@ -59,7 +58,6 @@ const UniversalMessages = ({
   const messages = useMessages<IFDAdditionalAttributes>();
   const initializingMessages = useIsInitializing();
   const sendMessage = useSendMessage();
-
   const welcomeMessageConfig = useMemo(() => {
     return {
       title: `Hello${username ? `, ${username}` : ''}`,

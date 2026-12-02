@@ -6,6 +6,7 @@ import classnames from 'classnames';
 
 import UniversalChatbot from '../../Components/UniversalChatbot/UniversalChatbot';
 import useStateManager from '../../aiClients/useStateManager';
+import { WidgetRegistryContext } from '../../Components/MASClient/WidgetRegistryContext';
 
 import './VAEmbed.scss';
 
@@ -14,6 +15,8 @@ export interface VAEmbedProps {
   onClose?: () => void;
   /** Additional CSS class name for custom styling */
   className?: string;
+  /** Chrome-registered federation scope for the shared MAS widget registry. */
+  widgetRegistryScope?: string;
 }
 
 /**
@@ -23,7 +26,7 @@ export interface VAEmbedProps {
  * Unlike AstroVirtualAssistant which uses createPortal to render to document.body,
  * this component renders inline and can be placed anywhere in the component tree.
  */
-const VAEmbed: React.FC<VAEmbedProps> = ({ onClose, className }) => {
+const VAEmbed: React.FC<VAEmbedProps> = ({ onClose, className, widgetRegistryScope }) => {
   const { currentModel, managers, setCurrentModel } = useStateManager(true);
   const stateManager = managers && currentModel ? managers.find((m) => m.model === currentModel)?.stateManager : undefined;
 
@@ -49,13 +52,15 @@ const VAEmbed: React.FC<VAEmbedProps> = ({ onClose, className }) => {
     <AIStateProvider stateManager={stateManager}>
       <div className="virtualAssistant">
         <div className={classnames('va-embed', className)}>
-          <UniversalChatbot
-            managers={managers}
-            currentModel={currentModel}
-            setCurrentModel={setCurrentModel}
-            setOpen={() => onClose?.()}
-            displayMode={ChatbotDisplayMode.embedded}
-          />
+          <WidgetRegistryContext.Provider value={widgetRegistryScope}>
+            <UniversalChatbot
+              managers={managers}
+              currentModel={currentModel}
+              setCurrentModel={setCurrentModel}
+              setOpen={() => onClose?.()}
+              displayMode={ChatbotDisplayMode.embedded}
+            />
+          </WidgetRegistryContext.Provider>
         </div>
       </div>
     </AIStateProvider>
