@@ -10,7 +10,7 @@ import { createMasFetch } from './masAuthFetch';
 import MASFooter from '../Components/MASClient/MASFooter';
 import MASMessageEntry from '../Components/MASClient/MASMessageEntry';
 
-const MAS_BLUEPRINT_ID = '0a5bcf11-d3d7-494e-ba74-d0b9b4fc4339';
+const MAS_BLUEPRINT_ID = '8586bdba-b7b6-45b5-bed8-55eccea43879';
 
 export function useMasAuthenticated() {
   const flagEnabled = useFlag(MAS_ENABLED_FLAG);
@@ -51,7 +51,7 @@ export function useMasAuthenticated() {
 
 function useMasClient(): UseManagerHook {
   const { loading, isAuthenticated } = useMasAuthenticated();
-  const baseUrl = 'https://mas-api-tag-ai--playground.apps.stc-ai-e1-pp.imap.p1.openshiftapps.com';
+  const baseUrl = 'https://mash-001-stage.apps.ext-waf.spoke.preprod.us-east-1.aws.paas.redhat.com';
   const chrome = useChrome();
 
   const manager = useMemo(() => {
