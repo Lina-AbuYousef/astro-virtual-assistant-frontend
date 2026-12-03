@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useConversations, useInitLimitation, useSetActiveConversation } from '@redhat-cloud-services/ai-react-state';
+import { useConversations, useInitLimitation, useIsInitializing, useSetActiveConversation } from '@redhat-cloud-services/ai-react-state';
 import { Chatbot, ChatbotConversationHistoryNav, ChatbotDisplayMode } from '@patternfly/chatbot';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import classnames from 'classnames';
@@ -24,6 +24,7 @@ function UniversalChatbot({ setOpen, currentModel, setCurrentModel, managers, di
 
   const rootElementRef = useRef<HTMLDivElement>(null);
   const conversations = useConversations();
+  const isInitializing = useIsInitializing();
   const setActiveConversation = useSetActiveConversation();
   const scrollToBottomRef = useScrollToBottom(isBannerOpen);
   const initLimitations = useInitLimitation();
@@ -127,6 +128,7 @@ function UniversalChatbot({ setOpen, currentModel, setCurrentModel, managers, di
         <Chatbot displayMode={effectiveDisplayMode} isCompact>
           <ChatbotConversationHistoryNav
             displayMode={effectiveDisplayMode}
+            isLoading={isInitializing}
             isDrawerOpen={conversationsDrawerOpened}
             onDrawerToggle={() => setConversationsDrawerOpened((prev) => !prev)}
             setIsDrawerOpen={setConversationsDrawerOpened}
