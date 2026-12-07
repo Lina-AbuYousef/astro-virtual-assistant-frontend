@@ -53,7 +53,7 @@ describe('UniversalAssistantSelection Component', () => {
   it('should render model selection toggle with current model', () => {
     cy.mount(
       <TestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </TestWrapper>
     );
 
@@ -71,7 +71,7 @@ describe('UniversalAssistantSelection Component', () => {
   it('should open dropdown when toggle is clicked', () => {
     cy.mount(
       <TestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </TestWrapper>
     );
 
@@ -88,7 +88,7 @@ describe('UniversalAssistantSelection Component', () => {
   it('should display all available models in dropdown', () => {
     cy.mount(
       <TestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </TestWrapper>
     );
 
@@ -110,7 +110,7 @@ describe('UniversalAssistantSelection Component', () => {
   it('should highlight currently selected model', () => {
     cy.mount(
       <TestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </TestWrapper>
     );
 
@@ -124,7 +124,7 @@ describe('UniversalAssistantSelection Component', () => {
   it('should call setCurrentModel when a different model is selected', () => {
     cy.mount(
       <TestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </TestWrapper>
     );
 
@@ -141,7 +141,7 @@ describe('UniversalAssistantSelection Component', () => {
   it('should close dropdown when option is selected', () => {
     cy.mount(
       <TestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </TestWrapper>
     );
 
@@ -162,7 +162,7 @@ describe('UniversalAssistantSelection Component', () => {
   it('should close dropdown when Escape key is pressed', () => {
     cy.mount(
       <TestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </TestWrapper>
     );
 
@@ -180,7 +180,7 @@ describe('UniversalAssistantSelection Component', () => {
   it('should have proper accessibility attributes', () => {
     cy.mount(
       <TestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </TestWrapper>
     );
 
@@ -200,6 +200,28 @@ describe('UniversalAssistantSelection Component', () => {
     cy.get('[aria-label="AI Model selection"]').should('exist');
   });
 
+  it('should portal the menu to the body and cap it at the toggle width', () => {
+    cy.mount(
+      <TestWrapper>
+        <UniversalAssistantSelection />
+      </TestWrapper>
+    );
+
+    cy.get('.universal-model-selection__toggle').click();
+
+    cy.get('#ai-model-select').should(($menu) => {
+      expect($menu.parent()[0]).to.equal(document.body);
+      expect($menu.hasClass('virtualAssistant')).to.be.true;
+    });
+
+    cy.get('.universal-model-selection__toggle').then(($toggle) => {
+      const toggleWidth = $toggle[0].getBoundingClientRect().width;
+      cy.get('#ai-model-select').should(($menu) => {
+        expect($menu[0].getBoundingClientRect().width).to.be.closeTo(toggleWidth, 1);
+      });
+    });
+  });
+
   it('should update display when model prop changes', () => {
     const updatedContextValue = {
       ...mockContextValue,
@@ -214,7 +236,7 @@ describe('UniversalAssistantSelection Component', () => {
 
     cy.mount(
       <UpdatedTestWrapper>
-        <UniversalAssistantSelection containerRef={{ current: null }} />
+        <UniversalAssistantSelection />
       </UpdatedTestWrapper>
     );
 

@@ -1,4 +1,4 @@
-import React, { Ref, RefObject, useContext, useState } from 'react';
+import React, { Ref, useContext, useState } from 'react';
 import { Flex, FlexItem, Label, MenuItemAction, MenuToggle, Select, SelectList, SelectOption } from '@patternfly/react-core';
 
 import { UniversalChatbotContext } from './UniversalChatbotProvider';
@@ -8,7 +8,7 @@ import './UniversalAssistantSelection.scss';
 import { HelpIcon, InfoCircleIcon } from '@patternfly/react-icons';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 
-function UniversalAssistantSelection({ containerRef }: { containerRef: RefObject<HTMLDivElement> }) {
+function UniversalAssistantSelection() {
   const { currentModel, setCurrentModel, managers } = useContext(UniversalChatbotContext);
   const [isOpen, setIsOpen] = useState(false);
   const chrome = useChrome();
@@ -37,10 +37,15 @@ function UniversalAssistantSelection({ containerRef }: { containerRef: RefObject
       >
         <FlexItem className="pf-v6-u-pt-sm pf-v6-u-pb-sm pf-v6-u-pr-md pf-v6-u-pl-md" grow={{ default: 'grow' }}>
           <Select
+            // Portaled to the body, so keep the class that scopes the app's SASS.
+            className="virtualAssistant"
             toggle={toggle}
             isOpen={isOpen}
             popperProps={{
-              appendTo: containerRef.current || document.body,
+              // Escape any scroll/clip container (Help panel, drawer) and keep the menu
+              // from outgrowing the toggle on long assistant descriptions.
+              appendTo: document.body,
+              maxWidth: 'trigger',
             }}
             onOpenChange={(isOpen) => setIsOpen(isOpen)}
             onOpenChangeKeys={['Escape']}

@@ -81,7 +81,7 @@ function UniversalChatbot({ setOpen, currentModel, setCurrentModel, managers, di
         displayMode={effectiveDisplayMode}
         isCompact
       />
-      <UniversalAssistantSelection containerRef={rootElementRef} />
+      <UniversalAssistantSelection />
       <UniversalMessages
         isBannerOpen={isBannerOpen}
         avatar={avatar}
