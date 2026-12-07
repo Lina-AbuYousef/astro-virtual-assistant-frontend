@@ -17,6 +17,15 @@
   }
 }
 
+// Height chain for embedded consumers that give `.virtualAssistant` a definite height
+// (e.g. the Console Help panel). `sassPrefix` already prepends `.virtualAssistant` to
+// top-level selectors, so do not add the prefix manually here or the rule will never match.
+.va-embed,
+.va-embed #ai-chatbot,
+.va-embed .pf-chatbot--embedded {
+  height: 100%;
+}
+
 .va-embed-error {
   padding: 1rem;
   text-align: center;

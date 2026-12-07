@@ -50,7 +50,7 @@ const VAEmbed: React.FC<VAEmbedProps> = ({ onClose, className, widgetRegistrySco
 
   return (
     <AIStateProvider stateManager={stateManager}>
-      <div className="virtualAssistant">
+      <div className="virtualAssistant pf-v6-u-h-100">
         <div className={classnames('va-embed', className)}>
           <WidgetRegistryContext.Provider value={widgetRegistryScope}>
             <UniversalChatbot
