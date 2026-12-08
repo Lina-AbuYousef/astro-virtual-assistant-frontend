@@ -1,7 +1,7 @@
 import { createClientStateManager } from '@redhat-cloud-services/ai-client-state';
 import { MASClient } from '@redhat-cloud-services/mas-client';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useFlag } from '@unleash/proxy-client-react';
 
 import { Models, StateManagerConfiguration, UseManagerHook } from './types';
@@ -9,6 +9,7 @@ import { MAS_ENABLED_FLAG } from './flags';
 import { createMasFetch } from './masAuthFetch';
 import MASFooter from '../Components/MASClient/MASFooter';
 import MASMessageEntry from '../Components/MASClient/MASMessageEntry';
+import { WidgetInteractionController } from '../Components/MASClient/widgetInteractions';
 
 const MAS_BLUEPRINT_ID = '8586bdba-b7b6-45b5-bed8-55eccea43879';
 
@@ -64,6 +65,8 @@ function useMasClient(): UseManagerHook {
       fetchFunction: createMasFetch({ baseUrl, chrome }),
     });
     const stateManager = createClientStateManager(client);
+    const interactions = new WidgetInteractionController(client);
+    const MessageEntry: typeof MASMessageEntry = (props) => React.createElement(MASMessageEntry, { ...props, interactions });
 
     const configuration: StateManagerConfiguration<MASClient> = {
       model: Models.MAS,
@@ -74,7 +77,7 @@ function useMasClient(): UseManagerHook {
       selectionDescription: 'Interact with an AI-powered multi-agent system for complex tasks, workflows, and automated assistance.',
       stateManager,
       FooterComponent: MASFooter,
-      MessageEntryComponent: MASMessageEntry,
+      MessageEntryComponent: MessageEntry,
       docsUrl: '',
       isPreview: true,
       welcome: {
