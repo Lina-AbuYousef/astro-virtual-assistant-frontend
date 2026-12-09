@@ -15,7 +15,6 @@ jest.mock('@redhat-cloud-services/ai-react-state', () => ({
   useSendMessage: jest.fn(),
 }));
 jest.mock('@scalprum/core', () => ({ getModule: jest.fn(), getScalprum: jest.fn() }));
-jest.mock('../../MASClient/MASAgentStatusPanel', () => () => null);
 jest.mock('../../ARHClient/useArhMessageQuota', () => () => undefined);
 jest.mock('../UniversalBanner', () => () => null);
 jest.mock('@patternfly/chatbot', () => ({

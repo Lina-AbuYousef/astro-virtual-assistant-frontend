@@ -18,7 +18,6 @@ jest.unmock('@redhat-cloud-services/ai-react-state');
 jest.unmock('@redhat-cloud-services/ai-client-state');
 jest.unmock('@redhat-cloud-services/mas-client');
 jest.mock('@scalprum/core', () => ({ getModule: jest.fn(), getScalprum: jest.fn() }));
-jest.mock('../../MASClient/MASAgentStatusPanel', () => () => null);
 jest.mock('../UniversalBanner', () => () => null);
 jest.mock('@patternfly/chatbot', () => ({
   ChatbotContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
