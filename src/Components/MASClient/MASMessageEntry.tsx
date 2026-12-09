@@ -3,7 +3,6 @@ import { Message } from '@patternfly/chatbot';
 import { Message as MessageType } from '@redhat-cloud-services/ai-client-state';
 import { MASAdditionalAttributes } from '@redhat-cloud-services/mas-client';
 
-import MASAgentStatusPanel from './MASAgentStatusPanel';
 import MAS_BOT_ICON from '../../assets/Ask_Red_Hat_OFFICIAL-whitebackground.svg';
 import { MASWidgets } from './MASWidgets';
 import { WidgetInteractionController } from './widgetInteractions';
@@ -22,7 +21,6 @@ function MASMessageEntry({
   interactions?: WidgetInteractionController;
 }) {
   const messageDate = message.date ? `${message.date.toLocaleDateString()} ${message.date.toLocaleTimeString()}` : '';
-  const activeAgents = message.additionalAttributes?.activeAgents ?? [];
   const isStreaming = message.role === 'bot' && message.answer === '';
 
   return (
@@ -52,7 +50,6 @@ function MASMessageEntry({
         timestamp={messageDate}
         isCompact={isCompact}
       />
-      {message.role === 'bot' && <MASAgentStatusPanel activeAgents={activeAgents} contentId={`mas-agent-panel-content-${message.id}`} />}
     </>
   );
 }
